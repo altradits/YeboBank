@@ -29,8 +29,7 @@ legal work listed in the README first.
 
 - Every screen shows the banner: "Demo: test sats only, no real money".
   The banner is rendered by the root layout
-  (`frontend/src/app/layout.tsx` via `DemoBanner`) and by the static
-  prototype (`simple/index.html`). Removing it is out of scope.
+  (`frontend/src/app/layout.tsx` via `DemoBanner`). Removing it is out of scope.
 - Every figure that is simulated (interest, Mlinzi returns, agent float,
   growth charts) carries a "simulated" label next to it.
 

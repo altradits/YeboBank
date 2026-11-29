@@ -3,6 +3,7 @@ import "@fontsource-variable/playfair-display";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
+import "./landing-2050.css";
 import { RateProvider } from "@/lib/rate-context";
 import DemoBanner from "@/components/DemoBanner";
 

@@ -27,6 +27,7 @@ export function Lightning() {
   /* ── GSAP ScrollTrigger Multi-Layer Parallax ── */
   useEffect(() => {
     if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {

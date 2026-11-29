@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
-import LogoMark from "@/components/shared/LogoMark";
+import LogoMark from "@/components/ui/LogoMark";
+import { useRate } from "@/lib/rate-context";
+import { num } from "@/lib/format";
 import QuickProductModal, { type ProductType } from "./QuickProductModal";
 
 interface NavLink {
@@ -26,19 +28,52 @@ const NAV_LINKS: NavLink[] = [
 
 export default function SiteNav() {
   const router = useRouter();
+  const rate = useRate();
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [quickModalOpen, setQuickModalOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<ProductType>("savings");
 
+  // Delayed panel unmount so the close animation can play before removal.
+  const [panelRendered, setPanelRendered] = useState(false);
+  const [panelClosing, setPanelClosing] = useState(false);
+
   useEffect(() => {
+    let raf = 0;
+    let last = window.scrollY > 30;
+    setScrolled(last);
     function onScroll() {
-      setScrolled(window.scrollY > 30);
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const next = window.scrollY > 30;
+        if (next !== last) {
+          last = next;
+          setScrolled(next);
+        }
+      });
     }
     window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
   }, []);
+
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      setPanelRendered(true);
+      setPanelClosing(false);
+      return;
+    }
+    if (!panelRendered) return;
+    setPanelClosing(true);
+    const t = setTimeout(() => {
+      setPanelRendered(false);
+      setPanelClosing(false);
+    }, 190);
+    return () => clearTimeout(t);
+  }, [mobileMenuOpen, panelRendered]);
 
   const launchProductModal = (product: ProductType) => {
     setSelectedProduct(product);
@@ -81,6 +116,11 @@ export default function SiteNav() {
 
           {/* Action CTAs */}
           <div className="navactions">
+            {/* Live 2050 price pulse */}
+            <span className="nav-live-pill" aria-label={`Bitcoin price $${num(rate.btcUsd)}`}>
+              <span className="pulse-dot" aria-hidden="true" />
+              ${num(rate.btcUsd)}
+            </span>
             {/* Primary Onboarding CTA */}
             <button
               type="button"
@@ -113,8 +153,11 @@ export default function SiteNav() {
         </div>
 
         {/* Mobile Slide-down Menu */}
-        {mobileMenuOpen && (
-          <div className="mobile-nav-panel">
+        {panelRendered && (
+          <div
+            className="mobile-nav-panel"
+            data-closing={panelClosing || undefined}
+          >
             <div className="mobile-nav-products">
               <span className="mobile-nav-label">Core Features</span>
               {NAV_LINKS.map((link) => {

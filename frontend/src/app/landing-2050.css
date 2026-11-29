@@ -1,0 +1,350 @@
+/* ════════════════════════════════════════════════════════════════════
+   YEBOBANK 2050 — landing-only future layer.
+   Scoped to body.landing-2050 (page sets data-theme="dark" while mounted).
+   Deep-space black-green, Inter display, JetBrains data readouts.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Space palette + future type ── */
+body.landing-2050 {
+  --ivory: #020604;
+  --cream: #071009;
+  --surface: #0A1410;
+  --surface-2: #0C1811;
+  --surface-3: #102015;
+  --border: rgba(120, 220, 160, 0.14);
+  --border-soft: rgba(120, 220, 160, 0.08);
+  --hairline: rgba(120, 220, 160, 0.14);
+  --text: #EAF3EC;
+  --muted: rgba(200, 225, 208, 0.72);
+  --soft: rgba(170, 205, 180, 0.5);
+  --font-display: "Inter Variable", "Inter", sans-serif;
+  --gold-text: #E3B93C;
+  --gold-soft: #E3B93C;
+  --shadow-1: 0 1px 3px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.55), 0 16px 48px rgba(0, 0, 0, 0.4);
+  --shadow-3: 0 18px 44px rgba(0, 0, 0, 0.7), 0 32px 80px rgba(0, 0, 0, 0.55);
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(20, 114, 66, 0.14), transparent 60%),
+    var(--ivory);
+  background-attachment: fixed;
+}
+
+body.landing-2050 .h2 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+/* ── 2. Display gradient words readable on dark (Invest section) ── */
+body.landing-2050 .hero-verb-h {
+  color: #EAF3EC;
+}
+
+body.landing-2050 .hero-verb-word.gold {
+  background: linear-gradient(135deg, #F7DC8B 0%, #E3B93C 55%, #9E7307 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.landing-2050 .hero-verb-word.grn {
+  background: linear-gradient(135deg, #7DE8B2 0%, #22B47E 55%, #0B6B3D 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+body.landing-2050 .hero-verb-sub {
+  color: rgba(200, 225, 208, 0.78);
+  text-shadow: none;
+}
+
+/* ── 3. Statement section to dark ── */
+body.landing-2050 .statement-sec {
+  background: transparent;
+}
+
+body.landing-2050 .sh-verb {
+  color: #EAF3EC;
+}
+
+body.landing-2050 .sh-highlight.gold {
+  color: #E3B93C;
+}
+
+body.landing-2050 .sh-highlight.forest,
+body.landing-2050 .sh-currency-word {
+  color: #4ADE80;
+}
+
+/* ── 4. Ink-dependant components (trust, faq, rate note) ── */
+body.landing-2050 .trust-cell .t-val,
+body.landing-2050 .faq-q,
+body.landing-2050 .one-rate-note b {
+  color: #EAF3EC;
+}
+
+body.landing-2050 .trust-cell .t-val em {
+  color: #E3B93C;
+}
+
+body.landing-2050 .faq-q:hover {
+  color: #4ADE80;
+}
+
+/* ── 5. Primary button legibility on dark ── */
+body.landing-2050 .btn-primary {
+  background: #0E3621;
+  border: 1px solid rgba(74, 222, 128, 0.35);
+}
+
+body.landing-2050 .btn-primary:hover {
+  background: #145032;
+  border-color: rgba(74, 222, 128, 0.6);
+}
+
+/* ── 6. Nav: live price pill ── */
+.nav-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #F7DC8B;
+  background: rgba(212, 160, 24, 0.1);
+  border: 1px solid rgba(212, 160, 24, 0.3);
+  border-radius: 999px;
+  padding: 6px 13px;
+  white-space: nowrap;
+}
+
+.nav-live-pill .pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ADE80;
+  box-shadow: 0 0 8px #4ADE80;
+  animation: nav-pulse 2s ease-in-out infinite;
+}
+
+@keyframes nav-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.8); }
+}
+
+@media (max-width: 1100px) {
+  .nav-live-pill { display: none; }
+}
+
+/* ── 7. ORBITAL HERO ── */
+.orbit-hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  overflow: clip;
+  padding: 140px 0 90px;
+}
+
+.orbit-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.orbit-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 70% at 50% 42%, transparent 40%, rgba(2, 6, 4, 0.72) 100%),
+    linear-gradient(180deg, rgba(2, 6, 4, 0.55) 0%, transparent 22%, transparent 70%, var(--ivory) 100%);
+}
+
+.orbit-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.orbit-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #4ADE80;
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  background: rgba(74, 222, 128, 0.06);
+  border-radius: 999px;
+  padding: 8px 18px;
+  margin-bottom: 28px;
+}
+
+.orbit-kicker .pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ADE80;
+  box-shadow: 0 0 10px #4ADE80;
+  animation: nav-pulse 2s ease-in-out infinite;
+}
+
+.orbit-h {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(54px, 9.5vw, 124px);
+  line-height: 0.94;
+  letter-spacing: -0.045em;
+  color: #F2F7F3;
+  margin: 0 0 24px;
+  max-width: 12ch;
+  text-wrap: balance;
+}
+
+.orbit-h .gold {
+  color: #E3B93C;
+}
+
+.orbit-sub {
+  font-size: clamp(17px, 2.2vw, 21px);
+  line-height: 1.55;
+  color: rgba(200, 225, 208, 0.78);
+  max-width: 34em;
+  margin: 0 0 34px;
+}
+
+.orbit-sub strong {
+  color: #F2F7F3;
+  font-weight: 650;
+}
+
+.orbit-cta {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 46px;
+}
+
+.orbit-meta {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  max-width: 760px;
+}
+
+.orbit-stat {
+  padding: 16px 26px 16px 0;
+  margin-right: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.orbit-stat + .orbit-stat {
+  border-left: 1px solid var(--hairline);
+  padding-left: 26px;
+}
+
+.orbit-stat .v {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 700;
+  color: #F2F7F3;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.orbit-stat .v em {
+  font-style: normal;
+  color: #E3B93C;
+}
+
+.orbit-stat .k {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.orbit-scroll {
+  position: absolute;
+  bottom: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--soft);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 8px 16px;
+}
+
+.orbit-scroll .line {
+  width: 1px;
+  height: 44px;
+  background: linear-gradient(180deg, #4ADE80, transparent);
+  animation: orbit-cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  transform-origin: top;
+}
+
+@keyframes orbit-cue {
+  0% { transform: scaleY(0); opacity: 0; }
+  25% { transform: scaleY(1); opacity: 1; }
+  70% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(0); opacity: 0; transform-origin: bottom; }
+}
+
+@media (max-width: 720px) {
+  .orbit-hero { padding: 120px 0 110px; }
+  .orbit-stat { padding: 12px 18px 12px 0; margin-right: 18px; }
+  .orbit-stat + .orbit-stat { padding-left: 18px; }
+  .orbit-stat .v { font-size: 16px; }
+}
+
+/* ── 7b. Above-fold goes pure space (no legacy photo wash) ── */
+body.landing-2050 .landing-above-fold {
+  background: transparent;
+}
+
+/* ── 8. Section separators for the dark journey ── */
+body.landing-2050 .trust-strip,
+body.landing-2050 .faq-sec {
+  background: rgba(10, 20, 16, 0.6);
+}
+
+body.landing-2050 .converter-card {
+  background: rgba(12, 24, 17, 0.82);
+  border-color: rgba(120, 220, 160, 0.16);
+}
+
+body.landing-2050 .one-rate-panel {
+  background: rgba(20, 34, 24, 0.7);
+}
+
+/* ── 9. Reduced motion: freeze orbital extras ── */
+@media (prefers-reduced-motion: reduce) {
+  .nav-live-pill .pulse-dot,
+  .orbit-kicker .pulse-dot,
+  .orbit-scroll .line {
+    animation: none;
+  }
+}

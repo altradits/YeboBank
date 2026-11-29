@@ -385,7 +385,7 @@ a {
   justify-content: center;
   padding: 0 16px;
   pointer-events: none;
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  /* No transition: nothing on .nav itself animates (state lives on .nav-wrap). */
 }
 
 .nav-wrap {
@@ -409,7 +409,9 @@ a {
     0 16px 40px -6px rgba(0, 0, 0, 0.6),
     0 0 0 1px rgba(255, 255, 255, 0.05),
     inset 0 1px 0 rgba(255, 255, 255, 0.15);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .nav.nav-scrolled .nav-wrap {
@@ -619,7 +621,7 @@ a {
   padding: 6px 16px;
   border-radius: 9999px;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   white-space: nowrap;
 }
 
@@ -695,6 +697,23 @@ a {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
+}
+
+@keyframes mega-close {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+}
+
+.mobile-nav-panel[data-closing="true"] {
+  animation: mega-close 0.18s ease-in forwards;
+  pointer-events: none;
 }
 
 .nmm-header {
@@ -1028,6 +1047,53 @@ a {
     opacity: 1;
     transform: perspective(1000px) scale(1) translateY(0) rotateX(0deg);
   }
+}
+
+/* Exit pair: played via [data-closing="true"] before unmount (see QuickProductModal). */
+@keyframes modal-backdrop-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes modal-3d-out {
+  from {
+    opacity: 1;
+    transform: perspective(1000px) scale(1) translateY(0) rotateX(0deg);
+  }
+
+  to {
+    opacity: 0;
+    transform: perspective(1000px) scale(0.95) translateY(10px) rotateX(1.5deg);
+  }
+}
+
+.qpm-overlay[data-closing="true"] {
+  animation: modal-backdrop-out 0.18s ease-in forwards;
+  pointer-events: none;
+}
+
+.qpm-overlay[data-closing="true"] .qpm-modal {
+  animation: modal-3d-out 0.18s ease-in forwards;
+}
+
+/* Phase/tab view swap inside the modal body (keyed remount, see QuickProductModal). */
+@keyframes qpm-view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.qpm-view {
+  animation: qpm-view-enter 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 
@@ -3979,6 +4045,23 @@ h1.hero-h .grn {
   animation: sh-word-fade-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+.sh-currency-word.out {
+  animation: sh-word-fade-out 0.28s ease-in both;
+  pointer-events: none;
+}
+
+@keyframes sh-word-fade-out {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
 @keyframes sh-word-fade-in {
   0% {
     opacity: 0;
@@ -6194,7 +6277,7 @@ h1.hero-h .grn {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  transition: transform 0.15s ease, border-color 0.15s ease;
+  transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.2s ease;
 }
 
 .converter-result-card:hover {
@@ -14840,8 +14923,13 @@ h1.hero-h .grn {
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; transition: none; }
   .hero-verb-h, .hero-verb-sub { animation: none; }
+  .hero-fader-slide { transition: none; }
   .io-track, .io-cup, .mug-st, .mug-st2, .mug-st3 { animation: none !important; }
+  .auto-part, .auto-3d-ground-shadow { animation: none !important; }
   .parallax-bg-layer, .parallax-mid-layer, .parallax-fg-layer { transform: none !important; }
+  .qpm-overlay, .qpm-modal, .qpm-view, .mobile-nav-panel, .sh-currency-word {
+    animation-duration: 0.01ms !important;
+  }
   .faq-a { transition: none; }
   html { scroll-behavior: auto; }
 }

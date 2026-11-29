@@ -34,13 +34,27 @@ export default function StatementBridge() {
     };
   }, []);
 
+  // Outgoing word kept mounted briefly so old and new crossfade instead of popping.
+  const [outWord, setOutWord] = useState<string | null>(null);
+  const idxRef = useRef(0);
+
   // Endless loop alternating only the currency word (Ethiopia: birr, Kenya: shillings, Somalia: zaad)
   useEffect(() => {
     const timer = setInterval(() => {
-      setCurrIdx((prev) => (prev + 1) % CURRENCIES.length);
+      const prev = idxRef.current;
+      const next = (prev + 1) % CURRENCIES.length;
+      idxRef.current = next;
+      setOutWord(CURRENCIES[prev].word);
+      setCurrIdx(next);
     }, 2800);
     return () => clearInterval(timer);
   }, []);
+
+  useEffect(() => {
+    if (!outWord) return;
+    const t = setTimeout(() => setOutWord(null), 300);
+    return () => clearTimeout(t);
+  }, [outWord]);
 
   const activeCurrency = CURRENCIES[currIdx];
 
@@ -61,6 +75,15 @@ export default function StatementBridge() {
                 <span className="sh-currency-ghost" aria-hidden="true">
                   birr.
                 </span>
+                {/* Outgoing word fades out while the new one rises (crossfade). */}
+                {outWord && outWord !== activeCurrency.word && (
+                  <span
+                    className="sh-highlight forest sh-currency-word out"
+                    aria-hidden="true"
+                  >
+                    {outWord}
+                  </span>
+                )}
                 {/* Independent overlay word that animates without affecting any other elements */}
                 <span
                   className="sh-highlight forest sh-currency-word"

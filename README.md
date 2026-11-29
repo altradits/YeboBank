@@ -36,8 +36,6 @@ Set `YEBO_BACKEND=on` in `.env.local` to use the built-in demo backend
 (SQLite/JSON store, test sats only). Lightning uses the Altradits sandbox
 (or the local fake) on signet/regtest; there is no mainnet switch.
 
-Legacy static prototype: see [simple/](simple/) (2023, unused by the app).
-
 ## Frontend screens
 
 ### Core app

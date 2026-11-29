@@ -333,6 +333,28 @@ export default function CandleChart({
   /* vertical drag on the price axis — same gesture as the wheel zoom */
   const yDrag = useRef<{ startY: number; startS: number } | null>(null);
 
+  /* Coalesce hover/drag/wheel updates to one state flush per frame. */
+  const frameFn = useRef<(() => void) | null>(null);
+  const frameRaf = useRef(0);
+  const wheelYAcc = useRef(0);
+  const wheelDateAcc = useRef(0);
+  const scheduleFrame = (fn: () => void) => {
+    frameFn.current = fn;
+    if (frameRaf.current) return;
+    frameRaf.current = requestAnimationFrame(() => {
+      frameRaf.current = 0;
+      const f = frameFn.current;
+      frameFn.current = null;
+      f?.();
+    });
+  };
+  useEffect(() => {
+    const rafRef = frameRaf;
+    return () => {
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+    };
+  }, []);
+
   const view = useMemo(
     () => candles.slice(n - Math.min(visible, n)),
     [candles, n, visible]
@@ -375,19 +397,33 @@ export default function CandleChart({
   useEffect(() => {
     const axis = axisZoneRef.current;
     const dates = dateAxisRef.current;
+    const flushWheel = () => {
+      const dy = wheelYAcc.current;
+      const dd = wheelDateAcc.current;
+      wheelYAcc.current = 0;
+      wheelDateAcc.current = 0;
+      if (dy !== 0) {
+        setYScale((s) =>
+          Math.max(Y_SCALE_MIN, Math.min(Y_SCALE_MAX, s * Math.exp(dy * 0.0016)))
+        );
+      }
+      if (dd !== 0) {
+        setHover(null);
+        setVisible((v) =>
+          Math.round(Math.max(MIN_VISIBLE, Math.min(96, v + dd * 0.12)))
+        );
+      }
+    };
     const onAxisWheel = (e: WheelEvent) => {
       e.preventDefault();
-      setYScale((s) =>
-        Math.max(Y_SCALE_MIN, Math.min(Y_SCALE_MAX, s * Math.exp(e.deltaY * 0.0016)))
-      );
+      wheelYAcc.current += e.deltaY;
+      scheduleFrame(flushWheel);
     };
     const onDateWheel = (e: WheelEvent) => {
       e.preventDefault();
-      const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      setHover(null);
-      setVisible((v) =>
-        Math.round(Math.max(MIN_VISIBLE, Math.min(96, v + d * 0.12)))
-      );
+      wheelDateAcc.current +=
+        Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+      scheduleFrame(flushWheel);
     };
     axis?.addEventListener("wheel", onAxisWheel, { passive: false });
     dates?.addEventListener("wheel", onDateWheel, { passive: false });
@@ -398,13 +434,20 @@ export default function CandleChart({
   }, []);
 
   const onMove = (e: React.PointerEvent) => {
-    const el = svgRef.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    const px = ((e.clientX - r.left) / r.width) * VW;
-    const py = ((e.clientY - r.top) / r.height) * VH;
-    setHover(Math.max(0, Math.min(vn - 1, Math.floor(px / slot))));
-    setZone(py > plotH + GAP / 2 ? "volume" : "price");
+    const cx = e.clientX;
+    const cy = e.clientY;
+    scheduleFrame(() => {
+      const el = svgRef.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const px = ((cx - r.left) / r.width) * VW;
+      const py = ((cy - r.top) / r.height) * VH;
+      setHover((h) => {
+        const next = Math.max(0, Math.min(vn - 1, Math.floor(px / slot)));
+        return h === next ? h : next;
+      });
+      setZone(py > plotH + GAP / 2 ? "volume" : "price");
+    });
   };
 
   const tipLeft = hover !== null && hover > n / 2;
@@ -711,16 +754,20 @@ export default function CandleChart({
           onPointerMove={(e) => {
             const d = yDrag.current;
             if (!d) return;
-            const h = svgRef.current?.getBoundingClientRect().height || 300;
-            setYScale(
-              Math.max(
-                Y_SCALE_MIN,
-                Math.min(
-                  Y_SCALE_MAX,
-                  d.startS * Math.exp(((e.clientY - d.startY) / h) * 2.2)
+            const dy = e.clientY - d.startY;
+            const startS = d.startS;
+            scheduleFrame(() => {
+              const h = svgRef.current?.getBoundingClientRect().height || 300;
+              setYScale(
+                Math.max(
+                  Y_SCALE_MIN,
+                  Math.min(
+                    Y_SCALE_MAX,
+                    startS * Math.exp((dy / h) * 2.2)
+                  )
                 )
-              )
-            );
+              );
+            });
           }}
           onPointerUp={() => (yDrag.current = null)}
           onPointerCancel={() => (yDrag.current = null)}
@@ -749,11 +796,13 @@ export default function CandleChart({
             onPointerMove={(e) => {
               const d = widthDrag.current;
               if (!d) return;
-              setWidth(
-                Math.round(
-                  Math.max(MIN_W, Math.min(d.max, d.startW + (d.startX - e.clientX)))
-                )
-              );
+              const dx = d.startX - e.clientX;
+              const { startW, max } = d;
+              scheduleFrame(() => {
+                setWidth(
+                  Math.round(Math.max(MIN_W, Math.min(max, startW + dx)))
+                );
+              });
             }}
             onPointerUp={() => (widthDrag.current = null)}
             onPointerCancel={() => (widthDrag.current = null)}
@@ -789,10 +838,13 @@ export default function CandleChart({
           }}
           onPointerMove={(e) => {
             if (!volDrag.current) return;
-            const r = svgRef.current?.getBoundingClientRect();
-            if (!r) return;
-            const vy = ((e.clientY - r.top) / r.height) * VH;
-            setVolH(Math.max(MIN_VOL, Math.min(MAX_VOL, VH - vy - GAP / 2)));
+            const cy = e.clientY;
+            scheduleFrame(() => {
+              const r = svgRef.current?.getBoundingClientRect();
+              if (!r) return;
+              const vy = ((cy - r.top) / r.height) * VH;
+              setVolH(Math.max(MIN_VOL, Math.min(MAX_VOL, VH - vy - GAP / 2)));
+            });
           }}
           onPointerUp={() => (volDrag.current = false)}
           onPointerCancel={() => (volDrag.current = false)}

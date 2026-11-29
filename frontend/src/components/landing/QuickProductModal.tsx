@@ -115,6 +115,10 @@ export default function QuickProductModal({
   const [phase, setPhase] = useState<"input" | "processing" | "success">("input");
   const [statusMessage, setStatusMessage] = useState("");
 
+  // Delayed unmount so the exit animation can play before removal.
+  const [rendered, setRendered] = useState(isOpen);
+  const [closing, setClosing] = useState(false);
+
   const handleSelectSendCountry = (country: "KE" | "ET" | "SO") => {
     setSendCountry(country);
     const countryData = PROVIDERS_BY_COUNTRY[country];
@@ -144,7 +148,22 @@ export default function QuickProductModal({
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isOpen, onClose]);
 
-  if (!isOpen || !mounted) return null;
+  useEffect(() => {
+    if (isOpen) {
+      setRendered(true);
+      setClosing(false);
+      return;
+    }
+    if (!rendered) return;
+    setClosing(true);
+    const t = setTimeout(() => {
+      setRendered(false);
+      setClosing(false);
+    }, 190);
+    return () => clearTimeout(t);
+  }, [isOpen, rendered]);
+
+  if (!rendered || !mounted) return null;
 
   const currentMeta = META[activeTab] || META.savings;
   const numKes = parseFloat(kesAmount.replace(/[^0-9.]/g, "")) || 0;
@@ -188,7 +207,13 @@ export default function QuickProductModal({
   };
 
   return createPortal(
-    <div className="qpm-overlay" onClick={onClose} role="dialog" aria-modal="true">
+    <div
+      className="qpm-overlay"
+      data-closing={closing || undefined}
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+    >
       <div className="qpm-modal" onClick={(e) => e.stopPropagation()}>
         {/* Card Header with 3D Badge & Title */}
         <div
@@ -256,6 +281,7 @@ export default function QuickProductModal({
 
         {/* Card Body */}
         <div style={{ padding: "20px 22px" }}>
+          <div key={`${phase}-${activeTab}`} className="qpm-view">
           {phase === "input" && (
             <form onSubmit={handleInstantAction} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               {/* SEND (MINIMAL & RESPONSIVE DIRECT CROSS-BORDER) */}
@@ -772,6 +798,7 @@ export default function QuickProductModal({
               </div>
             </div>
           )}
+          </div>
         </div>
       </div>
     </div>,

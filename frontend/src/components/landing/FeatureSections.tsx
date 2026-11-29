@@ -243,13 +243,13 @@ function Inflation({ onQuickAction }: { onQuickAction?: () => void }) {
 
           <div className="infl-side reveal d2">
             <div>
-              <h2 className="h2" style={{ color: "#071911" }}>
+              <h2 className="h2" style={{ color: "var(--text)" }}>
                 Preserve.<br />
-                <span style={{ color: "#8C6200" }}>Sats protect your money.</span>
+                <span style={{ color: "var(--gold-text)" }}>Sats protect your money.</span>
               </h2>
-              <p className="lead" style={{ color: "rgba(7, 25, 17, 0.78)" }}>
+              <p className="lead" style={{ color: "var(--muted)" }}>
                 Shillings lose buying power every year. KES 100 saved in Sats in 2015 buys{" "}
-                <strong style={{ color: "#8C6200" }}>1,332 cups of chai</strong> today instead of just 5.
+                <strong style={{ color: "var(--gold-text)" }}>1,332 cups of chai</strong> today instead of just 5.
               </p>
             </div>
 
@@ -301,11 +301,12 @@ function SavingsMpesaPair({
 
     let lastPanel: "save" | "mpesa" = "save";
     let rafId: number | null = null;
+    const mq = window.matchMedia("(max-width:1024px)");
 
     const apply = () => {
       rafId = null;
       // JS sticky anchoring
-      if (!window.matchMedia("(max-width:1024px)").matches) {
+      if (!mq.matches) {
         const { top, height } = shell.getBoundingClientRect();
         const tx = Math.max(0, Math.min(-top, height - vis.offsetHeight));
         vis.style.transform = tx > 0 ? `translateY(${tx}px)` : "";
@@ -560,16 +561,16 @@ function CommunityPair({
     const vis = visRef.current;
     if (!shell || !vis) return;
 
-    const kenyaSvg = vis.querySelector<HTMLElement>(".kenya-svg");
     let lastPanel: "chama" | "agents" = "chama";
     let rafId: number | null = null;
+    const mq = window.matchMedia("(max-width:1024px)");
 
     const lp = (a: number, b: number, t: number) => a + (b - a) * t;
 
     const apply = () => {
       rafId = null;
       // JS sticky
-      if (!window.matchMedia("(max-width:1024px)").matches) {
+      if (!mq.matches) {
         const { top, height } = shell.getBoundingClientRect();
         const tx = Math.max(0, Math.min(-top, height - vis.offsetHeight));
         vis.style.transform = tx > 0 ? `translateY(${tx}px)` : "";
