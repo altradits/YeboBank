@@ -49,7 +49,7 @@ const META: Record<ProductType, { title: string; icon: string; buttonLabel: stri
     title: "Direct Cross-Border Send",
     icon: "ti-send",
     buttonLabel: "Send Money Instantly",
-    hint: "Instant zero-cost exchange medium across Kenya, Ethiopia & Somalia.",
+    hint: "Send to Telebirr, EVC Plus, or M-Pesa with zero fees.",
   },
   savings: {
     title: "Lock Savings in Sats",
@@ -119,11 +119,17 @@ export default function QuickProductModal({
   const [rendered, setRendered] = useState(isOpen);
   const [closing, setClosing] = useState(false);
 
-  const handleSelectSendCountry = (country: "KE" | "ET" | "SO") => {
-    setSendCountry(country);
+  // Switching country refills the demo number only when the field is empty or
+  // still holds a demo default — never wipes a number the user typed.
+  const selectSendCountry = (country: "KE" | "ET" | "SO") => {
     const countryData = PROVIDERS_BY_COUNTRY[country];
+    setSendCountry(country);
     setRecipientProvider(countryData.providers[0]);
-    setSendRecipient(countryData.defaultPhone);
+    setSendRecipient((prev) => {
+      const t = prev.trim();
+      const isDefault = t === "" || Object.values(PROVIDERS_BY_COUNTRY).some((c) => c.defaultPhone === t);
+      return isDefault ? countryData.defaultPhone : prev;
+    });
   };
 
   useEffect(() => {
@@ -298,6 +304,8 @@ export default function QuickProductModal({
                       placeholder="0712 345 678"
                       required
                       autoFocus
+                      pattern="[0-9+\s-]{9,16}"
+                      title="Enter a valid phone number (9–16 digits)"
                     />
                   </div>
 
@@ -322,6 +330,8 @@ export default function QuickProductModal({
                   <div className="qa-field">
                     <label className="qa-lbl">Recipient Mobile Money</label>
                     <div
+                      role="radiogroup"
+                      aria-label="Recipient country"
                       style={{
                         display: "grid",
                         gridTemplateColumns: "repeat(3, 1fr)",
@@ -333,21 +343,22 @@ export default function QuickProductModal({
                         marginBottom: 8,
                       }}
                     >
-                      {[
-                        { id: "ET" as const, prov: "Telebirr", flag: "🇪🇹", curr: "ETB", defaultPhone: "0911 234 567" },
-                        { id: "SO" as const, prov: "EVC Plus", flag: "🇸🇴", curr: "SOS", defaultPhone: "0615 123 456" },
-                        { id: "KE" as const, prov: "M-Pesa", flag: "🇰🇪", curr: "KES", defaultPhone: "0712 345 678" },
-                      ].map((c) => {
+                      {(
+                        [
+                          { id: "ET", flag: "🇪🇹" },
+                          { id: "SO", flag: "🇸🇴" },
+                          { id: "KE", flag: "🇰🇪" },
+                        ] as const
+                      ).map((c) => {
+                        const data = PROVIDERS_BY_COUNTRY[c.id];
                         const isSelected = sendCountry === c.id;
                         return (
                           <button
                             key={c.id}
                             type="button"
-                            onClick={() => {
-                              setSendCountry(c.id);
-                              setRecipientProvider(c.prov);
-                              setSendRecipient(c.defaultPhone);
-                            }}
+                            role="radio"
+                            aria-checked={isSelected}
+                            onClick={() => selectSendCountry(c.id)}
                             style={{
                               padding: "6px 2px",
                               fontSize: 11.5,
@@ -355,7 +366,7 @@ export default function QuickProductModal({
                               borderRadius: 7,
                               border: "none",
                               cursor: "pointer",
-                              transition: "all 0.15s ease",
+                              transition: "background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease",
                               background: isSelected
                                 ? "linear-gradient(180deg, #F5D770 0%, #D8A928 100%)"
                                 : "transparent",
@@ -370,7 +381,7 @@ export default function QuickProductModal({
                             }}
                           >
                             <span>{c.flag}</span>
-                            <span>{c.prov}</span>
+                            <span>{data.providers[0]}</span>
                           </button>
                         );
                       })}
@@ -383,6 +394,8 @@ export default function QuickProductModal({
                       onChange={(e) => setSendRecipient(e.target.value)}
                       placeholder={`Recipient ${recipientProvider} Number`}
                       required
+                      pattern="[0-9+\s-]{9,16}"
+                      title="Enter a valid phone number (9–16 digits)"
                     />
 
                     {numKes > 0 && (
@@ -393,6 +406,11 @@ export default function QuickProductModal({
                             {sendCountry === "ET" ? `${num(Math.round(numKes * rate.kesEtb))} ETB` : sendCountry === "SO" ? `${num(Math.round(numKes * rate.kesSos))} SOS` : `KES ${num(numKes)}`} ({recipientProvider})
                           </span>
                           <span className="qa-hint-sub">· 0% fee via YeboBank</span>
+                          {sendCountry !== "KE" && (
+                            <span className="qa-hint-sub">
+                              · 1 KES ≈ {sendCountry === "ET" ? `${rate.kesEtb.toFixed(3)} ETB` : `${num(Math.round(rate.kesSos * 10) / 10)} SOS`} (live)
+                            </span>
+                          )}
                         </div>
                       </div>
                     )}
@@ -402,7 +420,7 @@ export default function QuickProductModal({
                   <div className="qa-advisory-compact">
                     <div className="qa-advisory-note">
                       <i className="ti ti-shield-alert" />
-                      <span><strong>Self-service only:</strong> Stop if directed by a caller. You are solely responsible.</span>
+                      <span><strong>Self-service only:</strong> YeboBank staff will never call to direct a transfer. Stop if someone is rushing you.</span>
                     </div>
                     <label className="qa-agreement-label">
                       <input
@@ -412,7 +430,7 @@ export default function QuickProductModal({
                         onChange={(e) => setSendAgreed(e.target.checked)}
                         required
                       />
-                      <span>I am transacting for myself and accept full responsibility</span>
+                      <span>I&apos;m sending to someone I know and trust</span>
                     </label>
                   </div>
                 </>
@@ -715,7 +733,7 @@ export default function QuickProductModal({
                         : "none",
                       opacity: isSendDisabled ? 0.45 : 1,
                       cursor: isSendDisabled ? "not-allowed" : "pointer",
-                      transition: "all 0.2s ease",
+                      transition: "opacity 0.2s ease, box-shadow 0.2s ease",
                     }}
                   >
                     {activeTab === "send"

@@ -501,3 +501,77 @@ body.landing-2050 .section-pair-shell--deposit .green-accent {
   outline: 2px solid #4ADE80;
   outline-offset: 2px;
 }
+
+/* ════════════════════════════════════════════════════════════════════
+   G5. COLOR UNITY (kit §3.0) — one space, one gold, one signal green.
+   Kills the navy-vs-green split and every off-palette accent in dark.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* Space palette goes global: app and landing share one dark world. */
+[data-theme="dark"] {
+  --ivory: #020604;
+  --cream: #071009;
+  --surface: #0A1410;
+  --surface-2: #0C1811;
+  --surface-3: #102015;
+  --border: rgba(120, 220, 160, 0.14);
+  --border-soft: rgba(120, 220, 160, 0.08);
+  --text: #EAF3EC;
+  --muted: rgba(200, 225, 208, 0.72);
+  --soft: rgba(170, 205, 180, 0.5);
+  --gold: #E3B93C;
+  --gold-soft: #E3B93C;
+  --gold-text: #E3B93C;
+  --lime: #4ADE80;
+  --emerald: #22B47E;
+}
+
+/* Navy section washes → transparent space (page bg shows through). */
+[data-theme="dark"] .sec,
+[data-theme="dark"] .cta,
+[data-theme="dark"] .foot {
+  background: transparent;
+}
+
+[data-theme="dark"] .cta {
+  background: linear-gradient(180deg, transparent 0%, rgba(20, 80, 50, 0.12) 100%);
+}
+
+[data-theme="dark"] .foot {
+  border-top: 1px solid rgba(120, 220, 160, 0.14);
+}
+
+/* Blue aurora → emerald-and-gold whisper. */
+[data-theme="dark"] .sec::before {
+  background:
+    radial-gradient(38% 30% at 18% 22%, rgba(34, 180, 126, 0.1), transparent 70%),
+    radial-gradient(30% 26% at 82% 76%, rgba(227, 185, 60, 0.07), transparent 70%);
+}
+
+/* Blue live dot → signal emerald. */
+[data-theme="dark"] .ticker .live {
+  color: #4ADE80;
+}
+
+/* NOTE: phone-mock slate (#5E6F8E on near-white lit screen) is intentional
+   contrast — do not "warm" it. Same for navy ink on device screens. */
+
+/* Danger hover unifies with the soft danger red. */
+[data-theme="dark"] .pd-item--danger:hover,
+[data-theme="dark"] .pd-item--danger:hover i,
+[data-theme="dark"] .settings-danger-row:hover {
+  color: #ff9b7a;
+}
+
+/* Panel gradients: navy + blue afters → space + emerald whispers. */
+[data-theme="dark"] #save {
+  background: transparent;
+}
+
+[data-theme="dark"] #save::after {
+  background: radial-gradient(circle, rgba(34, 180, 126, 0.14), transparent 66%);
+}
+
+[data-theme="dark"] #chama::after {
+  background: radial-gradient(circle, rgba(34, 180, 126, 0.12), transparent 66%);
+}
