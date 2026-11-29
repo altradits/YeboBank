@@ -111,6 +111,20 @@ export default function Hero() {
               Explore
             </Button>
           </div>
+
+          {/* ── Hairline meta row + mosaic strip (Loopsii §4: divider + geometry) ── */}
+          <div className="hero-meta-row" aria-label="Supported rails">
+            <span><b>M-Pesa</b> Kenya</span>
+            <span className="dot" aria-hidden="true" />
+            <span><b>Telebirr</b> Ethiopia</span>
+            <span className="dot" aria-hidden="true" />
+            <span><b>EVC Plus</b> Somalia</span>
+            <span className="dot" aria-hidden="true" />
+            <span><b>Lightning</b> worldwide</span>
+          </div>
+          <div className="hero-mosaic" aria-hidden="true">
+            <i /><i /><i /><i /><i />
+          </div>
         </div>
       </div>
     </header>

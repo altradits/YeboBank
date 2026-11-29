@@ -48,7 +48,7 @@ export default function SiteNav() {
 
   return (
     <>
-      <nav className={`nav ${scrolled ? "nav-scrolled" : ""}`}>
+      <nav className={`nav ${scrolled ? "nav-scrolled" : ""}`} aria-label="Primary">
         <div className="wrap nav-wrap">
           {/* Brand Logo */}
           <Link href="/" className="brand">
@@ -105,6 +105,7 @@ export default function SiteNav() {
               className="nav-mobile-toggle"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle mobile menu"
+              aria-expanded={mobileMenuOpen}
             >
               <i className={`ti ${mobileMenuOpen ? "ti-x" : "ti-menu-2"}`} />
             </button>

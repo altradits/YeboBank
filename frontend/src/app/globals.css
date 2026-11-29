@@ -14415,3 +14415,433 @@ h1.hero-h .grn {
   padding: 8px 12px;
   margin: 0 0 12px;
 }
+
+/* ════════════════════════════════════════════════════════════════════
+   LOOPSII-INSPIRED REFINEMENT LAYER (docs/loopsii-design-audit.md)
+   Discipline port, brand kept: forest/gold/ivory, Playfair/Inter/JetBrains.
+   ════════════════════════════════════════════════════════════════════ */
+:root {
+  --ease-expo: cubic-bezier(0.84, 0, 0.16, 1);
+  --ease-out-soft: cubic-bezier(0.2, 0, 0, 1);
+  --sec-pad: clamp(72px, 9vw, 124px);
+  --hairline: rgba(10, 40, 25, 0.12);
+}
+
+/* ── 1. Section rhythm + hairlines (Loopsii §1, §13) ── */
+.sec {
+  padding-top: var(--sec-pad);
+  padding-bottom: var(--sec-pad);
+}
+.hairline {
+  height: 1px;
+  background: var(--hairline);
+  border: 0;
+  margin: 0;
+}
+.sec-head {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 32px;
+  align-items: end;
+  margin-bottom: clamp(28px, 4vw, 52px);
+}
+.sec-head .lead {
+  margin: 0;
+  max-width: 34em;
+  justify-self: end;
+  text-align: right;
+}
+@media (max-width: 860px) {
+  .sec-head { grid-template-columns: 1fr; }
+  .sec-head .lead { justify-self: start; text-align: left; }
+}
+
+/* ── 2. Mono micro-labels (Loopsii §1 eyebrows, §6 module tags) ── */
+.eyebrow-mono {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.eyebrow-mono::before {
+  content: "";
+  width: 22px;
+  height: 1.5px;
+  background: var(--gold-soft);
+  display: inline-block;
+}
+.micro-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.micro-tag.gold {
+  background: rgba(212, 160, 24, 0.12);
+  border-color: rgba(158, 115, 7, 0.35);
+  color: var(--gold-text);
+}
+.micro-tag.green {
+  background: rgba(16, 138, 79, 0.1);
+  border-color: rgba(16, 138, 79, 0.3);
+  color: var(--emerald-deep);
+}
+
+/* ── 3. Button layered sweep hover (Loopsii §3, brand-safe) ── */
+.btn {
+  transition: transform 0.25s var(--ease-out-soft), box-shadow 0.3s var(--ease-out-soft),
+    background 0.3s, color 0.3s, border-color 0.3s;
+}
+.btn-primary, .btn-gold, .btn-lime {
+  isolation: isolate;
+}
+.btn-primary::after, .btn-gold::after, .btn-lime::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-out-soft);
+  pointer-events: none;
+}
+.btn-primary::after {
+  background: linear-gradient(100deg, #0E3621 0%, #145032 45%, #9E7307 130%);
+}
+.btn-gold::after {
+  background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.35) 50%, rgba(255,255,255,0) 100%);
+}
+.btn-lime::after {
+  background: linear-gradient(100deg, #0B6B3D 0%, #147242 55%, #9E7307 135%);
+}
+.btn-primary:hover::after, .btn-gold:hover::after, .btn-lime:hover::after {
+  opacity: 1;
+}
+.btn .ti-arrow-right, .btn .tico-arrow {
+  transition: transform 0.3s var(--ease-expo);
+  display: inline-block;
+}
+.btn:hover .ti-arrow-right, .btn:hover .tico-arrow {
+  transform: translateX(4px);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--emerald);
+  outline-offset: 3px;
+}
+
+/* ── 4. Weight-hover links (Loopsii §2) ── */
+.weight-hover {
+  transition: font-weight 0.2s ease, letter-spacing 0.2s ease, color 0.2s ease;
+}
+.weight-hover:hover {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.nav-link-direct {
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.nav-link-direct:hover {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+/* ── 5. Nav hierarchy: one loud CTA (Loopsii §2) ── */
+.navactions .nav-signin-btn {
+  background: transparent;
+  border: 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-weight: 500;
+  padding: 8px 10px;
+}
+.navactions .nav-signin-btn:hover {
+  color: #fff;
+  font-weight: 700;
+}
+[data-theme="light"] .navactions .nav-signin-btn {
+  color: var(--muted);
+}
+[data-theme="light"] .navactions .nav-signin-btn:hover {
+  color: var(--ink);
+}
+
+/* ── 6. Hero meta hairline + mosaic strip (Loopsii §4) ── */
+.hero-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: rgba(26, 49, 37, 0.72);
+  border-top: 1px solid rgba(7, 25, 17, 0.14);
+  border-bottom: 1px solid rgba(7, 25, 17, 0.14);
+  padding: 10px 4px;
+  margin-top: 30px;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero-meta-row b {
+  color: #071911;
+  font-weight: 700;
+}
+.hero-meta-row .dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  flex-shrink: 0;
+}
+.hero-mosaic {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 26px;
+  align-items: center;
+}
+.hero-mosaic i {
+  display: block;
+  height: 8px;
+  border-radius: 99px;
+}
+.hero-mosaic i:nth-child(1) { width: 44px; background: #0E3621; }
+.hero-mosaic i:nth-child(2) { width: 22px; background: #108A4F; }
+.hero-mosaic i:nth-child(3) { width: 34px; background: #D4A018; }
+.hero-mosaic i:nth-child(4) { width: 14px; background: #0284C7; }
+.hero-mosaic i:nth-child(5) { width: 28px; background: #145032; }
+
+/* ── 7. Trust strip (Loopsii §9, factual — no invented quotes) ── */
+.trust-strip {
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  background: var(--surface);
+}
+.trust-strip .wrap {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.trust-cell {
+  padding: 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.trust-cell + .trust-cell {
+  border-left: 1px solid var(--hairline);
+}
+.trust-cell .t-val {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1;
+}
+.trust-cell .t-val em {
+  font-style: normal;
+  color: var(--gold-text);
+}
+.trust-cell .t-label {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+@media (max-width: 860px) {
+  .trust-strip .wrap { grid-template-columns: 1fr 1fr; }
+  .trust-cell:nth-child(3) { border-left: 0; }
+  .trust-cell { border-top: 1px solid var(--hairline); padding: 20px; }
+  .trust-cell:nth-child(-n+2) { border-top: 0; }
+}
+
+/* ── 8. One-rate panel (Loopsii §10 pricing checklist) ── */
+.one-rate-panel {
+  margin-top: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  background: var(--surface-2);
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 28px;
+}
+.one-rate-title {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.one-rate-title::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--hairline);
+}
+.one-rate-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+.one-rate-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+.one-rate-list .ti {
+  color: var(--emerald);
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.one-rate-note {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--muted);
+  align-self: center;
+  text-align: right;
+  line-height: 1.7;
+}
+.one-rate-note b { color: var(--ink); }
+@media (max-width: 720px) {
+  .one-rate-panel { grid-template-columns: 1fr; }
+  .one-rate-note { text-align: left; }
+}
+
+/* ── 9. FAQ accordion (Loopsii §11) ── */
+.faq-sec {
+  background: var(--surface);
+  border-top: 1px solid var(--hairline);
+}
+.faq-list {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+.faq-item {
+  border-bottom: 1px solid var(--hairline);
+}
+.faq-item:first-child {
+  border-top: 1px solid var(--hairline);
+}
+.faq-q {
+  width: 100%;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 4px;
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-align: left;
+}
+.faq-q:hover { color: var(--emerald-deep); }
+.faq-q .ti {
+  flex-shrink: 0;
+  font-size: 18px;
+  color: var(--soft);
+  transition: transform 0.35s var(--ease-expo);
+}
+.faq-item[data-open="true"] .faq-q .ti {
+  transform: rotate(45deg);
+}
+.faq-a {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s var(--ease-expo);
+}
+.faq-item[data-open="true"] .faq-a {
+  grid-template-rows: 1fr;
+}
+.faq-a-inner {
+  overflow: hidden;
+}
+.faq-a p {
+  margin: 0;
+  padding: 0 4px 24px;
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.65;
+  max-width: 62ch;
+}
+
+/* ── 10. Phone/vault card pills (Loopsii §6 status pills) ── */
+.mp-app-badge {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.mp-ok {
+  border-left: 3px solid var(--emerald);
+}
+.mp-ok.gold {
+  border-left-color: var(--gold-soft);
+}
+
+/* ── 11. Footer compaction (Loopsii §12) ── */
+.foot {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+.foot .col h4 {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.foot .bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+
+/* ── 12. Reveal easing upgrade (Loopsii §13 expo curve) ── */
+.reveal {
+  transition: opacity 0.7s var(--ease-expo), transform 0.7s var(--ease-expo);
+}
+
+/* ── 13. Reduced-motion guard (Loopsii §13) ── */
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .hero-verb-h, .hero-verb-sub { animation: none; }
+  .io-track, .io-cup, .mug-st, .mug-st2, .mug-st3 { animation: none !important; }
+  .parallax-bg-layer, .parallax-mid-layer, .parallax-fg-layer { transform: none !important; }
+  .faq-a { transition: none; }
+  html { scroll-behavior: auto; }
+}

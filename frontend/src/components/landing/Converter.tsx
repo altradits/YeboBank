@@ -143,12 +143,18 @@ export default function Converter() {
             </div>
           </div>
 
-          {/* Minimalist Footnote Note */}
-          <div className="converter-footer-note">
-            <span className="converter-zero-fee">
-              <i className="ti ti-bolt" /> 0% fee cross-border exchange
-            </span>
-            <span>1 BTC = ${num(rate.btcUsd)} · KES {num(rate.btcKes)}</span>
+          {/* One-rate panel (Loopsii §10: single-plan checklist, not a footnote) */}
+          <div className="one-rate-panel">
+            <div className="one-rate-title">One rate. Everything included.</div>
+            <ul className="one-rate-list">
+              <li><i className="ti ti-check" /> 0% fee cross-border exchange</li>
+              <li><i className="ti ti-check" /> Live rate locked at send time</li>
+              <li><i className="ti ti-check" /> No brokers or border spreads</li>
+            </ul>
+            <div className="one-rate-note">
+              <b>1 BTC = ${num(rate.btcUsd)}</b><br />
+              KES {num(rate.btcKes)} · {rate.source}
+            </div>
           </div>
 
           {/* Action CTA Button */}
