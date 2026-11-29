@@ -348,3 +348,156 @@ body.landing-2050 .one-rate-panel {
     animation: none;
   }
 }
+
+/* ════════════════════════════════════════════════════════════════════
+   GLOBAL 2050 — whole-product rebrand (kit v7.0). Dark is the default
+   theme; light stays available via the TopBar toggle.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── G0. Display voice: Inter Tight product-wide (kit §4) ── */
+:root {
+  --font-display: "Inter Variable", "Inter", sans-serif;
+}
+
+/* ── G1. Nav legibility on dark glass (base rules assume light) ── */
+[data-theme="dark"] .nav-link-btn,
+[data-theme="dark"] .nav-link-direct {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+[data-theme="dark"] .nav-link-btn:hover,
+[data-theme="dark"] .nav-link-btn.active,
+[data-theme="dark"] .nav-link-direct:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff !important;
+}
+
+/* ── G2. Deposit page dark (deposit form uses light hard-codes) ── */
+[data-theme="dark"] .deposit-tab {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(120, 220, 160, 0.16);
+  color: rgba(200, 225, 208, 0.7);
+}
+
+[data-theme="dark"] .deposit-badge {
+  color: #E3B93C;
+}
+
+[data-theme="dark"] .deposit-tab.active {
+  background: #145032;
+  border-color: rgba(74, 222, 128, 0.5);
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="dark"] .deposit-card {
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow-2);
+}
+
+[data-theme="dark"] .df-label,
+[data-theme="dark"] .df-state-box h3,
+[data-theme="dark"] .df-ln-pill code,
+[data-theme="dark"] .df-inv-text {
+  color: #EAF3EC;
+}
+
+[data-theme="dark"] .df-input {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(120, 220, 160, 0.2);
+  color: #F2F7F3;
+}
+
+[data-theme="dark"] .df-input:focus {
+  border-color: #E3B93C;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+[data-theme="dark"] .df-prefix {
+  color: #E3B93C;
+}
+
+[data-theme="dark"] .df-calc-hint {
+  color: #4ADE80;
+}
+
+[data-theme="dark"] .df-pill {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(120, 220, 160, 0.16);
+  color: rgba(200, 225, 208, 0.75);
+}
+
+[data-theme="dark"] .df-pill.active {
+  background: #145032;
+  border-color: rgba(74, 222, 128, 0.5);
+  color: #fff;
+}
+
+[data-theme="dark"] .df-state-box p,
+[data-theme="dark"] .df-ln-title {
+  color: var(--muted);
+}
+
+[data-theme="dark"] .df-success-icon {
+  background: rgba(74, 222, 128, 0.14);
+  color: #4ADE80;
+}
+
+[data-theme="dark"] .df-big-gain {
+  color: #4ADE80 !important;
+}
+
+[data-theme="dark"] .df-ln-addr-box {
+  border-top-color: rgba(120, 220, 160, 0.14);
+}
+
+[data-theme="dark"] .df-ln-pill {
+  background: rgba(227, 185, 60, 0.07);
+  border-color: rgba(227, 185, 60, 0.4);
+}
+
+[data-theme="dark"] .df-invoice-copy {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(120, 220, 160, 0.16);
+}
+
+/* QR keeps its white quiet zone in every theme (scannability). */
+[data-theme="dark"] .df-qr-placeholder {
+  background: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* ── G3. Deposit pair: light band → dark band on 2050 landing ── */
+body.landing-2050 .section-pair-shell--deposit {
+  background: transparent;
+  border-top: 1px solid rgba(120, 220, 160, 0.12);
+  border-bottom: 1px solid rgba(120, 220, 160, 0.12);
+}
+
+body.landing-2050 .section-pair-shell--deposit .h2 {
+  color: #F2F7F3 !important;
+}
+
+body.landing-2050 .section-pair-shell--deposit .lead {
+  color: rgba(200, 225, 208, 0.78) !important;
+}
+
+body.landing-2050 .section-pair-shell--deposit .gold-accent {
+  color: #E3B93C !important;
+}
+
+body.landing-2050 .section-pair-shell--deposit .green-accent {
+  color: #4ADE80 !important;
+}
+
+/* ── G4. Product-wide finish ── */
+[data-theme="dark"] ::selection {
+  background: rgba(227, 185, 60, 0.32);
+  color: #fff;
+}
+
+[data-theme="dark"] :focus-visible {
+  outline: 2px solid #4ADE80;
+  outline-offset: 2px;
+}

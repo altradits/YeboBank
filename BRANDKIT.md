@@ -1,10 +1,15 @@
 # YeboBank Brand Kit
 
-**Version 4.0 · The single source of truth for how YeboBank looks, moves, speaks, and behaves.**
+**Version 7.0 · The 2050 Edition — the single source of truth for how YeboBank looks, moves, speaks, and behaves.**
 
 This document serves everyone who touches the brand: designers, developers, marketers, founders,
 sales teams, agents, and community contributors. If a decision about YeboBank's presentation isn't
 covered here, propose an addition — don't invent a one-off.
+
+v7.0 was extracted from the live product at <https://yebobank.vercel.app/> and rebuilt for the
+next twenty-five years: dark-first deep-space UI, Inter Tight display voice, live-data hero,
+and one theme system across landing and app. Previous versions' rules stand except where this
+edition explicitly overrides them (§2.4, §3, §4, §6, §7, §10).
 
 Framework references: [Material Design 3](https://m3.material.io/) (type roles, motion tokens,
 state layers, theming), [Material 1](https://m1.material.io/#) (ink-and-paper depth metaphor),
@@ -81,7 +86,9 @@ all nav, footer, and marketing contexts. The icon alone serves as the app icon a
 | Gold gradient | 3-stop top→bottom: `#F0CC58` (0%) → `#C49020` (58%) → `#8A5E08` (100%)          |
 | Peak cap      | Circle at `(20, 11)` · `r="3"` · fill `#F0CC58` (brightest gold, apex marker)   |
 
-**Wordmark:** "YeboBank" in Playfair Display 700, placed to the right of the mark at `gap: 11px`.
+**Wordmark (v7.0):** "YeboBank" in Inter 700, `letter-spacing: -0.02em`, placed to the right
+of the mark at `gap: 11px`. Playfair Display is retired from the wordmark and reserved for
+heritage accents only (Mlinzi steward headers, investor statements).
 
 ### 2.3 Logo variants
 
@@ -125,6 +132,27 @@ The favicon is the same 40 × 40 SVG mark. It omits the ambient glow overlay (sa
 ---
 
 ## 3. Color
+
+### 3.0 The 2050 space palette (v7.0 — dark is the default theme)
+
+Extracted from the live product and deepened for the next era. Page backgrounds go
+near-black with a green cast; text goes warm white; gold and emerald carry all emphasis:
+
+| Token        | Dark (default)              | Light (toggle)              | Usage                          |
+|--------------|-----------------------------|-----------------------------|--------------------------------|
+| `--ivory`    | `#020604` (space black)     | `#F8FAF8`                   | Page background                |
+| `--surface`  | `#0A1410`                   | `#FFFFFF`                   | Cards, modals                  |
+| `--surface-2`| `#0C1811`                   | `#F2F7F4`                   | Raised panels                  |
+| `--text`     | `#EAF3EC`                   | `#071911`                   | Primary text                   |
+| `--muted`    | `rgba(200,225,208,.72)`     | `#334D3F`                   | Secondary text                 |
+| `--border`   | `rgba(120,220,160,.14)`     | `rgba(10,40,25,.12)`        | Hairlines, dividers            |
+| `--gold-text`| `#E3B93C` (signal gold)     | `#785400`                   | Gold text, prices, emphasis    |
+| `--emerald`  | `#4ADE80` (signal emerald)  | `#108A4F`                   | Success, live, growth          |
+
+Rules: one luminous accent per viewport — gold for value, emerald for life. Never solid
+white surfaces in dark mode (exception: QR quiet zones, which must stay scannable).
+Never purple/blue gradients, never glow-everywhere: a single ambient radial at the top
+of the landing page is the only atmospheric wash.
 
 ### 3.1 Brand palette
 
@@ -197,17 +225,20 @@ never by swapping to an unrelated color:
 
 | Role    | Font                    | Variable         | CSS var name      | Fallback   |
 |---------|-------------------------|------------------|-------------------|------------|
-| Display | **Playfair Display**    | `--font-display` | `--font-playfair` | serif      |
+| Display | **Inter Tight**         | `--font-display` | `--font-inter`    | sans-serif |
 | Body    | **Inter**               | `--font-body`    | `--font-inter`    | sans-serif |
 | Mono    | **JetBrains Mono**      | `--font-mono`    | `--font-jetbrains`| monospace  |
+| Heritage| **Playfair Display**    | —                | `--font-playfair` | serif      |
 
-All fonts load via `next/font/google` with `display: swap` — zero layout shift.
+All fonts are self-hosted via `@fontsource-variable` with `display: swap` — zero layout shift,
+zero render-blocking requests.
 
-**Why these fonts:** Playfair Display is a high-contrast editorial serif that gives headings
-authority, warmth, and a premium feel — the kind of type found in trusted financial institutions.
-Inter is a neutral humanist sans with outstanding legibility at every body size, from 11px labels
-to 18px leads. JetBrains Mono renders sats, Lightning addresses, and rates with technical
-precision (tabular digits ensure balances never jitter).
+**Why these fonts (v7.0):** Inter Tight at 800 weight with `-0.03em` tracking is the voice of
+2050 — engineered, confident, legible from a 4-inch phone to a billboard. Inter carries body
+with the same neutrality at every size. JetBrains Mono renders sats, Lightning addresses, and
+rates with technical precision (tabular digits ensure balances never jitter). Playfair Display
+steps back to heritage duty: wordmark-adjacent lockups, Mlinzi steward headers, investor
+statements — anywhere the brand needs to feel custodial rather than orbital.
 
 ### 4.2 Type scale (M3 role naming)
 
@@ -216,10 +247,10 @@ with Material can navigate instantly:
 
 | M3 role        | YeboBank token | Size                        | Font             | Weight  | Usage                          |
 |----------------|----------------|-----------------------------|------------------|---------|--------------------------------|
-| Display Large  | Hero H1        | `clamp(44px, 5.6vw, 72px)`  | Playfair Display | 700     | Landing hero headline          |
-| Headline Large | Section H2     | `clamp(30px, 4.4vw, 46px)`  | Playfair Display | 700     | Feature section headings       |
-| Headline Small | Page title     | 24–32px                     | Playfair Display | 700     | App page titles                |
-| Title Medium   | Card title     | 16–17px                     | Playfair Display | 600     | Card headings, modal titles    |
+| Display Large  | Hero H1        | `clamp(54px, 9.5vw, 124px)` | Inter Tight      | 800     | Landing hero headline          |
+| Headline Large | Section H2     | `clamp(30px, 4.4vw, 46px)`  | Inter Tight      | 800     | Feature section headings       |
+| Headline Small | Page title     | 24–32px                     | Inter Tight      | 700     | App page titles                |
+| Title Medium   | Card title     | 16–17px                     | Inter            | 600     | Card headings, modal titles    |
 | Body Large     | Lead           | 18px                        | Inter            | 400     | First paragraph of sections    |
 | Body Medium    | Body           | 15–16px                     | Inter            | 400     | All body copy, card text       |
 | Label Large    | Button         | 15px                        | Inter            | 600     | Button labels                  |
@@ -228,11 +259,11 @@ with Material can navigate instantly:
 
 ### 4.3 Weight & spacing conventions
 
-- `800` hero numerals only (sat counter, inflation comparison) · `700` H1, logotype, bold stats ·
-  `600` H2, card titles, buttons · `500` emphasis, nav items · `400` body.
-- Display headings `letter-spacing: -0.015em to -0.02em` (Playfair Display is a high-contrast
-  serif — it needs less aggressive tracking than a geometric sans);
-  body text default (`0`); mono data `-0.02em to 0.01em`; all-caps labels `0.06em–0.1em`.
+- `800` display headings, hero numerals (sat counter, inflation comparison) · `700` logotype,
+  bold stats, buttons · `600` card titles, emphasis · `500` nav items · `400` body.
+- Display headings `letter-spacing: -0.03em to -0.045em` (Inter Tight earns its name);
+  body text default (`0`); mono data `-0.02em to 0.01em`; all-caps labels `0.06em–0.1em`,
+  kickers up to `0.22em`.
 - Numbers that change (balances, rates) always in mono — layout never shifts.
 
 ---
@@ -288,6 +319,7 @@ for *comprehension* — showing where things come from and go — never decorati
 | Token                | Curve                            | Use                                 |
 |----------------------|----------------------------------|-------------------------------------|
 | Emphasized (default) | `cubic-bezier(0.2, 0, 0, 1)`    | Reveals, modals, anything on-screen |
+| Expo (v7.0)          | `cubic-bezier(0.84, 0, 0.16, 1)`| Hero moments, accordions, showcase  |
 | Standard             | `ease-out`                       | Hover states, small transitions     |
 | Exit                 | `ease-in` (accelerate)           | Elements leaving the screen         |
 
@@ -306,7 +338,15 @@ for *comprehension* — showing where things come from and go — never decorati
 - Transition patterns (M3): **fade-through** for tab/filter swaps; **container transform** for
   card→detail (the card visually becomes the page); **shared-axis Y** for step flows (deposit → PIN → done).
 - Pulse rings 2.4–2.8s infinite (agent map); bolt breathe 2.4s drop-shadow oscillation.
-- `prefers-reduced-motion`: count-ups jump to final value; pulses and parallax stop; reveals become plain fades.
+- Orbital canvas (v7.0 hero): one rAF loop, DPR-capped at 2, paused offscreen and when
+  the tab hides; mouse parallax lerped at 0.045, pointer-fine only.
+- Exits always animate (v7.0): modals and menus play a 180ms ease-in exit via
+  delayed unmount — nothing may snap shut.
+- Scroll/pointer handlers coalesce to one state flush per frame; wheel deltas accumulate,
+  never drop.
+- `prefers-reduced-motion`: count-ups jump to final value; pulses, parallax, and canvas
+  loops stop (one static frame); reveals become plain fades; enter/exit animations collapse
+  to near-instant.
 
 ---
 
@@ -363,16 +403,21 @@ ghost cancel left (`.modal-actions` is row-reversed).
 
 ### 7.5 Navigation
 
-**Landing nav (6 items, all anchor links):**
+**Landing nav (v7.0 — floating dark-glass pill, 6 product shortcuts + live price):**
 
-| Label   | Target      | Hover underline | Section theme        |
-|---------|-------------|-----------------|----------------------|
-| Why     | `#inflation`| Gold-soft       | Inflation protection |
-| Save    | `#save`     | Blue-purple     | Savings vault        |
-| Chama   | `#chama`    | Gold-soft       | Community pool       |
-| Agents  | `#agents`   | Lime            | Cash access          |
-| Send    | `#lightning`| Gold-soft       | Lightning speed      |
-| Trust   | `#trust`    | Lime            | Verified ledger      |
+| Label   | Action                         | Theme            |
+|---------|--------------------------------|------------------|
+| Send    | Opens product modal (send)     | Gold             |
+| Save    | Opens product modal (savings)  | Emerald          |
+| Deposit | Opens product modal (M-Pesa)   | Lime             |
+| Pool    | Opens product modal (chama)    | Gold             |
+| Invest  | Opens product modal (invest)   | Emerald          |
+| Convert | Anchors to `#convert`         | —                |
+
+Link hover shifts font weight (500→700), never color. Right side holds the live BTC price
+pill (mono, gold, green pulse dot), one gold **Open Account** CTA, and a quiet text
+**Sign In** — a single loud CTA per viewport per §3.4. Mobile collapses to a slide-down
+panel with the same six shortcuts; open and close both animate.
 
 **App nav:** Sidebar (desktop) groups: Wallet / Grow / Account, with role-gated Mlinzi Console. Bottom nav
 (≤900px): max 6 items, icons + 9px labels. Everyday money actions (deposit/withdraw/send/lock)
@@ -396,6 +441,19 @@ Tooltips: dark solid surface + 1px accent ring (see `.kenya-tip`), never browser
   Twitter/X (`#1A8CD8`), Instagram (`#E4405F`), LinkedIn (`#0A66C2`), TikTok (`#010101`),
   YouTube (`#FF0000`). Each platform's brand color appears only on hover — default state is
   neutral white circle. Implemented as `.social-wrapper` in `globals.css`.
+- **Orbital hero (v7.0)** — full-viewport canvas: starfield, three orbit rings, five
+  gold/emerald sats, pulsing core. Kicker pill (mono, tracked, live dot), Inter Tight
+  headline (`Money at light speed.`), one-line sub, dual CTA, live meta strip
+  (BTC/USD · sats per KES · 0% fee · feed source — all real rate-context data, never
+  mocked), animated scroll cue.
+- **Trust strip (v7.0)** — four factual cells with hairline separators (counties · fee ·
+  yield · signup time). No invented testimonials, ever.
+- **One-rate panel (v7.0)** — converter footnote upgraded: `One rate. Everything included.`
+  checklist + live BTC rate note. Single-plan pricing energy, zero fee story.
+- **FAQ accordion (v7.0)** — plainspoken answers + schema.org FAQPage JSON-LD. First item
+  open by default; plus-icon rotates 45° on open; grid-rows animation with the expo curve.
+- **Dark app shell (v7.0)** — every authenticated route renders in the space palette by
+  default (§3.0); phone mockups and QR codes keep intentional white surfaces.
 
 ---
 
@@ -425,12 +483,17 @@ of the same hue family, never two clashing hues.
 Per [material-web theming](https://github.com/material-components/material-web/blob/main/docs/theming/README.md),
 every themable decision is a CSS custom property — components read tokens, never hex:
 
-- Themes switch via `data-theme` on `<html>`; persisted to `localStorage` as `yebo-theme`;
-  a `<head>` script applies it before first paint (no flash).
-- Dark (default) = depth and digital precision; light = ivory/cream + deep forest, same warmth.
-- Adding a themed style: define both `:root` and `[data-theme="light"]` values in `globals.css`;
-  never hardcode a hex in a component (exceptions: ATM card face and WhatsApp green, which are
+- Themes switch via `data-theme` on `<html>`; persisted to `localStorage` as `yebo-theme`
+  by the TopBar toggle; a `<head>` script applies the persisted value before first paint
+  (no flash). Implemented in `frontend/src/app/layout.tsx`.
+- Dark (default, v7.0) = deep-space black-green (§3.0); light = ivory/cream + deep forest,
+  same warmth, available via toggle. The landing page always mounts dark.
+- Adding a themed style: define the dark value on `:root`/`[data-theme="dark"]` and the
+  light value under `[data-theme="light"]`; never hardcode a hex in a component
+  (exceptions: ATM card face, WhatsApp green, phone mockups, and QR quiet zones, which are
   invariant across themes).
+- 2050 layer lives in `frontend/src/app/brand-2050.css`: global dark polish unscoped,
+  landing-only rules under `body.landing-2050`.
 - New colors enter this document *before* they enter the codebase.
 
 ---
@@ -632,3 +695,4 @@ and a role-locked navigation. No user sees another role's UI unless they hold th
 | 4.0     | **New logo & favicon** — Y-Bolt retired. Replaced with the **Chevron mark**: upward-opening gold chevron on deep navy rounded square. Combination mark (icon + Playfair Display wordmark). Navy logo palette introduced (`#080D1E / #111828` field; `#F0CC58 → #C49020 → #8A5E08` gold gradient). Peak cap circle at apex. Favicon: identical geometry, no glow overlay, reads clearly at 16 × 16. §2 fully rewritten with construction table, variant matrix, and do/don't table. §3.1 extended with logo-specific navy palette. |
 | 5.0     | **Button palette system** — Landing section CTAs now use section-matched variants: emerald-primary (Save, Chama, Trust), lime (M-Pesa, Agents), gold (Lightning, ClosingCTA). Section-specific CSS overrides ensure high contrast on both dark and light section backgrounds. `#inflation .hero-btn` gets solid forest-green treatment in light mode. **Nav update** — UserPaths section removed; Trust section added as 6th nav item (`#trust`, lime underline). §3.1 palette table corrected with actual CSS hex values and dark-mode overrides. §7.1 expanded with full landing CTA map. §7.5 expanded with landing nav table. |
 | 6.0     | **Platform architecture** — §14 added: four-user model (Customer, Agent, Investor, Mlinzi), full route table, user journey maps, and dashboard specifications documented. Tooling: Tailwind CSS (preflight disabled, coexists with globals.css), shadcn/ui component primitives (Badge, Tabs, Card, Avatar, Progress, Separator), 21st.dev MCP server. UI/UX Pro Max skill (v2.6.2) installed for design intelligence. Customer dashboard gains notifications panel + stats row. Agent dashboard matches stitch reference design (float header, bento stats, ledger table). Mlinzi dashboard gains AUM overview cards + quick-action grid. Landing page UserPaths section expanded with journey steps and entry-point pills. |
+| 7.0     | **2050 Edition** — kit extracted from the live product and rebuilt: dark-first space palette (§3.0) with signal gold/emerald; Display voice Playfair → Inter Tight, Playfair to heritage duty (§4, §2.4); expo easing + orbital canvas + exit-always-animate motion rules (§6); new signature components — orbital hero, nav live pill, trust strip, one-rate panel, FAQ accordion, dark app shell (§7); dark default + persisted toggle + pre-paint head script (§10). Code: `brand-2050.css` theme layer, `OrbitalHero.tsx`, ~1,700 lines of dead CSS removed. |
